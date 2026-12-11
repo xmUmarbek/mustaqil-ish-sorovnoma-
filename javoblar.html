@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorovnoma — Javoblar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Muharrir yuqori paneli -->
+    <header class="editor-header">
+        <div class="editor-top">
+            <div class="topbar_left">
+                <a href="bosh-sahifa.html" class="brand_icon"><img src="logo.jpg" alt="Logo"></a>
+                <input type="text" class="doc-title-input" value="Nomsiz shakl">
+                <span class="saved-status">Saqlandi</span>
+            </div>
+
+            <div class="topbar_left">
+                <button class="circle-icon-btn" title="Ko'rib chiqish">👁</button>
+                <button class="publish-btn" id="publishBtn">Nashr etish</button>
+                <div class="profile-avatar">U</div>
+            </div>
+        </div>
+
+        <!-- Sahifa ichidagi bo'limlar (Tablar) -->
+        <nav class="editor-tabs">
+            <a href="savollar.html" class="tab-link">Savollar</a>
+            <a href="Javoblar.html" class="tab-link active">Javoblar</a>
+            <a href="#" class="tab-link">Sozlamalar</a>
+        </nav>
+    </header>
+
+    <!-- Javoblar konteyneri -->
+    <main class="editor-container">
+        <!-- Javoblar soni kartochkasi -->
+        <div class="form-card response-header-card">
+            <h2 class="response-count">0 ta javob</h2>
+            <div class="topbar_left">
+                <button type="button" class="sheet-btn" id="sheetBtn">
+                    <span class="sheet-icon">⊞</span> Sheet xizmatiga ulash
+                </button>
+                <button type="button" class="small-icon-btn">⋮</button>
+            </div>
+        </div>
+
+        <!-- Javoblar yo'qligi haqida xabar -->
+        <div class="form-card response-empty-card">
+            <h4>Hali javoblar kelib tushmagan</h4>
+            <p>Javoblarni qabul qilishni boshlash uchun shaklingizni nashr eting.</p>
+        </div>
+    </main>
+
+    <script src="java.js"></script>
+</body>
+</html>

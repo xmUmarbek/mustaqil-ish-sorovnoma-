@@ -1,0 +1,664 @@
+/* Barcha elementlarning tashqi va ichki bo'shliqlarini nolga tenglaydi */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Butun sahifaning umumiy fon rangi va shrifti */
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #f5f7fb;
+  color: #1f2937;
+}
+
+/* 1-bo'lak: Yuqori navigatsiya paneli dizayni */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.topbar-left,
+.topbar_left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Gamburger menyu tugmasi ko'rinishi */
+.icon-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  background-color: #f0f2f7;
+}
+
+.icon-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #374151;
+  border-radius: 2px;
+}
+
+/* Logotip va nom qatori */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon,
+.brand_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.brand-icon img,
+.brand_icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.brand-title,
+.brand_title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+/* Qidiruv maydoni qutisi */
+.search-box {
+  position: relative;
+  width: 420px;
+  max-width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  font-size: 14px;
+  background-color: #f0f2f7;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  outline: none;
+}
+
+.search-box input:focus {
+  background-color: #ffffff;
+  border-color: #4f46e5;
+}
+
+/* O'ng tomondagi ko'k profil doirachasi */
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Asosiy konteyner */
+.main-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* --- BOSH SAHIFA: SHABLONLAR --- */
+.templates-section {
+  background-color: #eef1f8;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.template-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.template-box {
+  height: 135px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.template-card:hover .template-box {
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.blank-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plus-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #eef2ff;
+  color: #4f46e5;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+}
+
+.card-top-line.purple { background-color: #4f46e5; }
+.card-top-line.green { background-color: #10b981; }
+.card-top-line.orange { background-color: #f59e0b; }
+
+.skeleton-line {
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  margin-top: 12px;
+}
+
+.skeleton-line.long { width: 85%; margin-top: 16px; }
+.skeleton-line.medium { width: 65%; }
+.skeleton-line.short { width: 45%; }
+
+.template-name {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 8px;
+  color: #1f2937;
+}
+
+/* Oxirgi shakllar bo'limi */
+.recent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.recent-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.filter-text {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.empty-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  background-color: #f3f4f6;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.empty-card h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.empty-card p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* --- YON MENYU SAHIFASI --- */
+.sidebar-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 20px;
+}
+
+.online-text {
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.nav-item:hover {
+  background-color: #f3f4f6;
+}
+
+.nav-item.active {
+  background-color: #eef2ff;
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background-color: #d1d5db;
+}
+
+.nav-item.active .nav-dot {
+  background-color: #4f46e5;
+}
+
+.nav-circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #9ca3af;
+}
+
+.nav-divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 12px 0;
+}
+
+.sidebar-footer {
+  font-size: 12px;
+  color: #9ca3af;
+  padding: 12px;
+}
+
+.sidebar-content {
+  flex: 1;
+}
+
+/* --- SAVOLLAR VA JAVOBLAR MUHARRIRI --- */
+.editor-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.editor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+}
+
+.doc-title-input {
+  border: none;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  outline: none;
+  width: 150px;
+}
+
+.saved-status {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.circle-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.publish-btn {
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.publish-btn:hover {
+  background-color: #4338ca;
+}
+
+.editor-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.tab-link {
+  text-decoration: none;
+  font-size: 14px;
+  color: #6b7280;
+  padding: 10px 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.tab-link.active {
+  color: #4f46e5;
+  font-weight: 500;
+  border-bottom-color: #4f46e5;
+}
+
+.editor-container {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.title-card {
+  border-top: 6px solid #4f46e5;
+}
+
+.form-main-title {
+  width: 100%;
+  border: none;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.form-desc-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 8px;
+  font-size: 13px;
+  color: #6b7280;
+  outline: none;
+}
+
+.question-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.question-card {
+  flex: 1;
+  border-left: 4px solid #4f46e5;
+}
+
+.question-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.question-input {
+  flex: 1;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.question-type {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  font-size: 13px;
+  color: #374151;
+}
+
+.option-item,
+.add-option-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.radio-circle {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.option-input {
+  border: none;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.muted-text {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.blue-link-btn {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.small-icon-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 20px;
+  background-color: #e5e7eb;
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* O'ng tarafdagi asboblar paneli */
+.floating-tools {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.floating-tools button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.floating-tools button:hover {
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+
+/* --- JAVOBLAR SAHIFASI --- */
+.response-header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.response-count {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sheet-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.response-empty-card {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.response-empty-card h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.response-empty-card p {
+  font-size: 13px;
+  color: #6b7280;
+}

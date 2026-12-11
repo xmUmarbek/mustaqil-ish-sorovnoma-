@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorovnoma — Yon menyu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar-layout">
+        <!-- Chap tarafdagi yon menyu -->
+        <aside class="sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <span class="brand_icon"><img src="logo.jpg" alt="Logo"></span>
+                    <h2 class="brand_title">Sorovnoma <span class="online-text">online</span></h2>
+                </div>
+
+                <!-- Asosiy menyu tugmalari -->
+                <nav class="sidebar-nav">
+                    <a href="bosh-sahifa.html" class="nav-item active">
+                        <span class="nav-dot"></span> Shakllar (Forms)
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-dot"></span> Hujjatlar
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-dot"></span> Jadvallar
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-dot"></span> Taqdimotlar
+                    </a>
+
+                    <hr class="nav-divider">
+
+                    <a href="#" class="nav-item">
+                        <span class="nav-circle"></span> Sozlamalar
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-circle"></span> Yordam markazi
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-circle"></span> Bulutli xotira (Drive)
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Pastki yozuv -->
+            <div class="sidebar-footer">
+                Maxfiylik siyosati • Shartlar
+            </div>
+        </aside>
+
+        <!-- O'ng tarafdagi asosiy qism -->
+        <div class="sidebar-content">
+            <header class="topbar">
+                <div class="search-box">
+                    <span class="search-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+                    <input type="text" placeholder="Shakllarni qidirish...">
+                </div>
+                <div class="profile-avatar">U</div>
+            </header>
+
+            <main class="main-container">
+                <div class="recent-header">
+                    <h3>Oxirgi shakllar</h3>
+                    <span class="filter-text">Barchasi</span>
+                </div>
+
+                <div class="empty-card">
+                    <h4>Hali shakllar yaratilmagan</h4>
+                    <p>Boshlash uchun yangi bo'sh shakl yoki andozani tanlang</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+</html>
